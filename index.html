@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مأموریت ۲۹ آذر | تولدت مبارک پرنسس سخت‌کوشم</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap');
+
+    :root {
+      --navy-dark: #060d1f;
+      --navy-mid: #0b1938;
+      --navy-card: rgba(13, 27, 56, 0.85);
+      --gold: #f5c542;
+      --gold-glow: rgba(245, 197, 66, 0.45);
+      --cyan: #38bdf8;
+      --white: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #12264d 0%, var(--navy-dark) 70%);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* پس‌زمینه ستاره‌ها */
+    #stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* صفحه شروع مأموریت */
+    #launch-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #0e2147 0%, #050a17 85%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #launch-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cockpit-ring {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 2px dashed rgba(245, 197, 66, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      position: relative;
+      animation: spin 18s linear infinite;
+    }
+
+    .cockpit-ring-inner {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      animation: spin-reverse 18s linear infinite;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+    }
+
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spin-reverse { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+    .launch-badge {
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: var(--gold);
+      border: 1px solid rgba(245, 197, 66, 0.4);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      background: rgba(245, 197, 66, 0.08);
+    }
+
+    .launch-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+
+    .launch-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 340px;
+      margin-bottom: 30px;
+    }
+
+    .btn-launch {
+      background: linear-gradient(135deg, #f5c542 0%, #d99b1e 100%);
+      color: #060d1f;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      border: none;
+      padding: 15px 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 30px var(--gold-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-launch:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 40px rgba(245, 197, 66, 0.7);
+    }
+
+    /* محتوای اصلی */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    /* نوار کنترل صوت */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      background: rgba(11, 25, 56, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--cyan);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .audio-btn {
+      background: rgba(245, 197, 66, 0.12);
+      border: 1px solid rgba(245, 197, 66, 0.45);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* زیرنویس بی‌سیم */
+    #radio-banner {
+      background: rgba(6, 13, 31, 0.9);
+      border: 1px solid var(--cyan);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--cyan);
+      text-align: center;
+      direction: ltr;
+      display: none;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .hero-card {
+      background: var(--navy-card);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 20px;
+    }
+
+    .mission-tag {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--gold);
+      background: rgba(245, 197, 66, 0.1);
+      border: 1px solid rgba(245, 197, 66, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .badge.gold {
+      background: rgba(245, 197, 66, 0.1);
+      border-color: rgba(245, 197, 66, 0.3);
+      color: var(--gold);
+    }
+
+    /* شمارشگر تله‌متری */
+    .card {
+      background: var(--navy-card);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      text-align: center;
+    }
+
+    .t-box {
+      background: rgba(6, 13, 31, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 14px 10px;
+    }
+
+    .t-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+      display: block;
+      direction: ltr;
+    }
+
+    .t-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .origin-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .letter-text {
+      font-size: 14.5px;
+      color: #e2e8f0;
+      text-align: justify;
+    }
+
+    .letter-text p {
+      margin-bottom: 12px;
+    }
+
+    .signature {
+      text-align: left;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .checklist li {
+      background: rgba(6, 13, 31, 0.55);
+      border-right: 3px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <!-- صفحه ورود و استارت مأموریت -->
+  <div id="launch-screen">
+    <div class="cockpit-ring">
+      <div class="cockpit-ring-inner">✈️</div>
+    </div>
+    <div class="launch-badge">MISSION 29 AZAR • READY FOR TAKEOFF</div>
+    <div class="launch-title">کاکپیت آماده‌ی پرواز است</div>
+    <p class="launch-sub">برای روشن کردن موتور جت، شنیدن پیام خوش‌آمدگویی خلبان و ورود به مأموریت تولدت، دکمه‌ی زیر را لمس کن.</p>
+    <button class="btn-launch" onclick="startMission()">🚀 استارت مأموریت ۲۹ آذر</button>
+  </div>
+
+  <!-- محتوای اصلی -->
+  <div class="container">
+    <div class="top-bar">
+      <div class="status-pill">
+        <span class="dot"></span>
+        سیستم‌های پرواز: فعال
+      </div>
+      <button class="audio-btn" id="music-toggle" onclick="toggleMusic()">🔊 قطع صدا</button>
+    </div>
+
+    <div id="radio-banner">
+      📡 "Welcome aboard, Pilot. All systems are ready for takeoff. Happy Birthday, Princess!"
+    </div>
+
+    <div class="hero-card">
+      <div class="mission-tag">مأموریت ۲۹ آذر: به سوی ستاره‌ها و فراتر از آسمان ✨</div>
+      <h1>تولدت مبارک پرنسس سخت‌کوشم 👑</h1>
+      <p class="hero-desc">
+        برای دختری که ذهنش به ظرافت معادلات فیزیکه، اراده‌اش شتاب پورشه ۹۱۱ رو داره و آرزوهاش تا ناسا و کاکپیت جت‌های جنگنده قد می‌کشه...
+      </p>
+      <div class="badges">
+        <span class="badge">NASA EXPLORER 🚀</span>
+        <span class="badge gold">FIGHTER JET PILOT ✈️</span>
+        <span class="badge">PORSCHE 911 🏎️</span>
+        <span class="badge gold">TEA & PHYSICS ☕</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 تله‌متری لحظه‌ای از اولین آشنایی</div>
+      <div class="telemetry-grid">
+        <div class="t-box">
+          <span class="t-num" id="days">0</span>
+          <span class="t-label">روز از اولین آشنایی</span>
+        </div>
+        <div class="t-box">
+          <span class="t-num" id="hours">0</span>
+          <span class="t-label">ساعت</span>
+        </div>
+        <div class="t-box">
+          <span class="t-num" id="minutes">0</span>
+          <span class="t-label">دقیقه</span>
+        </div>
+        <div class="t-box">
+          <span class="t-num" id="seconds">0</span>
+          <span class="t-label">ثانیه</span>
+        </div>
+      </div>
+      <div class="origin-note">مبدا پرواز: ۲۵ سپتامبر ۲۰۲۵ (۳ مهر ۱۴۰۴) • هدف روز ۲۹ آذر: ۴۵۱ روز</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💌 پیامی از برج مراقبت</div>
+      <div class="letter-text">
+        <p>پرنسس سخت‌کوشم، امروز روز توئه. حتی اگر الان فاصله بینمون باشه، تمام فکر و دلم کنار توئه و به همه تلاش‌ها، پشتکار و رویاهای بزرگت افتخار می‌کنم.</p>
+        <p>تو دقیقاً همون آدمی هستی که هم توی دنیای منطق و ریاضی می‌درخشه، هم قلبی مهربون و استایلی خاص و سرمه‌ای با کانورس‌های خفنش داره. مطمئنم روزی می‌رسه که تمام رویاهات، از پرواز در آسمان تا موفقیت‌های بزرگت، یکی‌یکی تیک می‌خورن.</p>
+        <p>تا همیشه کنارت می‌مونم و تشویقت می‌کنم. تولدت هزاران بار مبارک! 🎂✨</p>
+        <div class="signature">— با تمام عشق، خلبان همراهت</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 چک‌لیست افتخارات پیش رو</div>
+      <ul class="checklist">
+        <li>🏎️ یک دور پرشتاب با پورشه ۹۱۱</li>
+        <li>🚀 درخشش در مسیر مهندسی، فیزیک و ناسا</li>
+        <li>✈️ فتح آسمان با روحیه‌ی خلبان جت جنگنده</li>
+        <li>☕ یک لیوان چای گرم با آرامش بعد از کلی موفقیت</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      ساخته‌شده با عشق برای ۲۹ آذر • کاملاً مستقل و بدون نیاز به فیلترشکن
+    </div>
+  </div>
+
+  <script>
+    // رسم پس‌زمینه ستاره‌ها
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.3,
+        a: Math.random()
+      }));
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        s.a += (Math.random() - 0.5) * 0.04;
+        s.a = Math.max(0.2, Math.min(1, s.a));
+        ctx.fillStyle = `rgba(255, 255, 255, ${s.a})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    }
+    drawStars();
+
+    // شمارشگر زنده از ۲۵ سپتامبر ۲۰۲۵
+    const startDate = new Date('2025-09-25T00:00:00');
+    function updateCounter() {
+      const now = new Date();
+      let diff = Math.max(0, Math.floor((now - startDate) / 1000));
+      const days = Math.floor(diff / 86400);
+      diff %= 86400;
+      const hours = Math.floor(diff / 3600);
+      diff %= 3600;
+      const minutes = Math.floor(diff / 60);
+      const seconds = diff % 60;
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // سیستم صوتی (موتور جت + موزیک سینت‌ویو)
+    let audioCtx = null;
+    let musicInterval = null;
+    let isMuted = false;
+
+    function playJetEngine() {
+      const now = audioCtx.currentTime;
+      const bufferSize = audioCtx.sampleRate * 3.5;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = Math.random() * 2 - 1;
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(180, now);
+      filter.frequency.exponentialRampToValueAtTime(1200, now + 1.8);
+      filter.frequency.exponentialRampToValueAtTime(300, now + 3.4);
+      filter.Q.value = 2.5;
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.01, now);
+      gain.gain.exponentialRampToValueAtTime(0.35, now + 1.2);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 3.4);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start(now);
+      noise.stop(now + 3.5);
+    }
+
+    function speakWelcome() {
+      const banner = document.getElementById('radio-banner');
+      banner.style.display = 'block';
+      if ('speechSynthesis' in window) {
+        const msg = new SpeechSynthesisUtterance("Welcome aboard, Pilot. All systems are ready for takeoff. Happy Birthday, Princess!");
+        msg.lang = 'en-US';
+        msg.rate = 0.95;
+        msg.pitch = 0.9;
+        window.speechSynthesis.speak(msg);
+      }
+    }
+
+    function startSynthwaveMusic() {
+      const bassNotes = [55, 55, 65.41, 73.42, 55, 55, 82.41, 73.42];
+      const leadNotes = [220, 261.63, 329.63, 293.66, 220, 329.63, 392, 329.63];
+      let step = 0;
+
+      musicInterval = setInterval(() => {
+        if (isMuted || !audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        // بیس‌لاین حماسی
+        const bassOsc = audioCtx.createOscillator();
+        const bassGain = audioCtx.createGain();
+        bassOsc.type = 'sawtooth';
+        bassOsc.frequency.setValueAtTime(bassNotes[step % bassNotes.length], now);
+
+        const bassFilter = audioCtx.createBiquadFilter();
+        bassFilter.type = 'lowpass';
+        bassFilter.frequency.setValueAtTime(320, now);
+
+        bassGain.gain.setValueAtTime(0.08, now);
+        bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+
+        bassOsc.connect(bassFilter);
+        bassFilter.connect(bassGain);
+        bassGain.connect(audioCtx.destination);
+        bassOsc.start(now);
+        bassOsc.stop(now + 0.25);
+
+        // ملودی فضایی
+        if (step % 2 === 0) {
+          const leadOsc = audioCtx.createOscillator();
+          const leadGain = audioCtx.createGain();
+          leadOsc.type = 'triangle';
+          leadOsc.frequency.setValueAtTime(leadNotes[(step / 2) % leadNotes.length], now);
+
+          leadGain.gain.setValueAtTime(0.04, now);
+          leadGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+          leadOsc.connect(leadGain);
+          leadGain.connect(audioCtx.destination);
+          leadOsc.start(now);
+          leadOsc.stop(now + 0.46);
+        }
+        step++;
+      }, 250);
+    }
+
+    function startMission() {
+      document.getElementById('launch-screen').classList.add('hidden');
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      playJetEngine();
+      setTimeout(speakWelcome, 900);
+      setTimeout(startSynthwaveMusic, 2200);
+    }
+
+    function toggleMusic() {
+      isMuted = !isMuted;
+      const btn = document.getElementById('music-toggle');
+      btn.textContent = isMuted ? '🔇 پخش صدا' : '🔊 قطع صدا';
+      if (isMuted && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+  </script>
+</body>
+</html>

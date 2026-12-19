@@ -9,8 +9,7 @@
 
     :root {
       --navy-dark: #070d1e;
-      --navy-mid: #0f1b38;
-      --card-bg: rgba(15, 27, 56, 0.84);
+      --card-bg: rgba(15, 27, 56, 0.85);
       --gold: #f5c542;
       --gold-glow: rgba(245, 197, 66, 0.45);
       --cyan: #38bdf8;
@@ -18,11 +17,7 @@
       --muted: #94a3b8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -33,23 +28,15 @@
       line-height: 1.9;
     }
 
-    canvas#stars {
+    canvas#stars, canvas#confetti {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
       pointer-events: none;
     }
-
-    canvas#confetti {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 60;
-      pointer-events: none;
-    }
+    canvas#stars { z-index: 0; }
+    canvas#confetti { z-index: 60; }
 
     /* صفحه ورود */
     #intro-screen {
@@ -63,13 +50,13 @@
       justify-content: center;
       text-align: center;
       padding: 24px;
-      transition: opacity 0.85s ease, visibility 0.85s ease;
+      transition: opacity 0.6s ease;
     }
 
     #intro-screen.hidden {
       opacity: 0;
-      visibility: hidden;
       pointer-events: none;
+      display: none !important;
     }
 
     .badge {
@@ -110,15 +97,10 @@
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 0 30px var(--gold-glow);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .start-btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 0 42px rgba(245, 197, 66, 0.7);
+      touch-action: manipulation;
     }
 
     /* محتوای اصلی */
@@ -128,21 +110,20 @@
       max-width: 760px;
       margin: 0 auto;
       padding: 36px 18px 80px;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.9s ease 0.25s, transform 0.9s ease 0.25s;
+      display: none;
     }
 
     main.visible {
-      opacity: 1;
-      transform: translateY(0);
+      display: block;
+      animation: fadeInMain 0.7s ease forwards;
     }
 
-    .hero {
-      text-align: center;
-      padding: 20px 12px 16px;
+    @keyframes fadeInMain {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
+    .hero { text-align: center; padding: 20px 12px 16px; }
     .hero .date-pill {
       display: inline-block;
       color: var(--gold);
@@ -153,25 +134,16 @@
       font-size: 0.85rem;
       margin-bottom: 14px;
     }
-
     .hero h2 {
       font-size: clamp(1.75rem, 4.8vw, 2.65rem);
       font-weight: 800;
       margin-bottom: 10px;
-      background: linear-gradient(90deg, #ffffff, #f5c542, #38bdf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--gold);
     }
-
-    .hero .subtitle {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
+    .hero .subtitle { color: var(--muted); font-size: 0.98rem; }
 
     .card {
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(245, 197, 66, 0.22);
       border-radius: 22px;
       padding: 24px;
@@ -189,72 +161,28 @@
       margin-bottom: 14px;
     }
 
-    /* شمارنده زمان آشنایی */
-    .counter-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      text-align: center;
-    }
-
+    /* شمارنده */
+    .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
     .counter-box {
       background: rgba(7, 13, 30, 0.65);
       border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 14px;
       padding: 12px 6px;
     }
+    .counter-num { display: block; font-size: 1.4rem; font-weight: 800; color: var(--cyan); }
+    .counter-label { font-size: 0.8rem; color: #cbd5e1; }
 
-    .counter-num {
-      display: block;
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--cyan);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .counter-label {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-
-    /* کارت پستال بازشو */
+    /* کارت پستال */
     .postcard-cover {
       text-align: center;
       padding: 34px 18px;
       cursor: pointer;
       border: 2px dashed rgba(245, 197, 66, 0.55);
       background: linear-gradient(145deg, rgba(21, 37, 77, 0.9), rgba(10, 18, 40, 0.92));
-      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-
-    .postcard-cover:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
-
-    .postcard-icon {
-      font-size: 3.2rem;
-      margin-bottom: 10px;
-      display: inline-block;
-      animation: floatIcon 2.6s ease-in-out infinite;
-    }
-
-    @keyframes floatIcon {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    .postcard-cover h3 {
-      color: var(--gold);
-      font-size: 1.2rem;
-      margin-bottom: 6px;
-    }
-
-    .postcard-cover p {
-      color: #cbd5e1;
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-    }
+    .postcard-icon { font-size: 3.2rem; margin-bottom: 10px; display: inline-block; }
+    .postcard-cover h3 { color: var(--gold); font-size: 1.2rem; margin-bottom: 6px; }
+    .postcard-cover p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 18px; }
 
     .gold-btn {
       background: linear-gradient(135deg, #f5c542 0%, #d99b1e 100%);
@@ -266,37 +194,14 @@
       font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 20px var(--gold-glow);
+      touch-action: manipulation;
     }
 
-    .postcard-inside {
-      display: none;
-      border: 1px solid rgba(245, 197, 66, 0.45);
-      animation: unfoldCard 0.65s ease forwards;
-    }
+    .postcard-inside { display: none; border: 1px solid rgba(245, 197, 66, 0.45); }
+    .postcard-inside.open { display: block; animation: fadeInMain 0.5s ease forwards; }
 
-    .postcard-inside.open {
-      display: block;
-    }
-
-    @keyframes unfoldCard {
-      0% { opacity: 0; transform: scale(0.94) translateY(14px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .letter p {
-      color: #f1f5f9;
-      margin-bottom: 12px;
-      font-size: 1.03rem;
-      text-align: right;
-    }
-
-    .signature {
-      margin-top: 18px;
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 1.03rem;
-    }
+    .letter p { color: #f1f5f9; margin-bottom: 12px; font-size: 1.03rem; text-align: right; }
+    .signature { margin-top: 18px; color: var(--gold); font-weight: 700; font-size: 1.03rem; }
 
     .secondary-btn {
       margin-top: 14px;
@@ -310,17 +215,9 @@
       cursor: pointer;
     }
 
-    /* بخش کیک تولد و شمع‌ها */
-    .cake-section {
-      text-align: center;
-    }
-
-    .cake-instruction {
-      color: #cbd5e1;
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-    }
-
+    /* کیک و شمع‌ها */
+    .cake-section { text-align: center; }
+    .cake-instruction { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 10px; }
     .cake-stage {
       position: relative;
       height: 195px;
@@ -330,17 +227,9 @@
       justify-content: flex-end;
       margin: 8px auto 12px;
       cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
-
-    .candles {
-      display: flex;
-      gap: 20px;
-      margin-bottom: -2px;
-      z-index: 3;
-    }
-
+    .candles { display: flex; gap: 20px; margin-bottom: -2px; z-index: 3; }
     .candle {
       position: relative;
       width: 12px;
@@ -348,197 +237,98 @@
       background: repeating-linear-gradient(-45deg, #fff7ed, #fff7ed 5px, #38bdf8 5px, #38bdf8 10px);
       border-radius: 4px 4px 0 0;
     }
-
     .candle::before {
       content: '';
       position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 2px;
-      height: 8px;
-      background: #1e293b;
+      top: -8px; left: 50%; transform: translateX(-50%);
+      width: 2px; height: 8px; background: #1e293b;
     }
-
     .flame {
       position: absolute;
-      top: -26px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 14px;
-      height: 22px;
+      top: -26px; left: 50%; transform: translateX(-50%);
+      width: 14px; height: 22px;
       background: radial-gradient(ellipse at bottom, #fff 0%, #f5c542 45%, #fb923c 80%, transparent 100%);
       border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
       box-shadow: 0 0 18px 4px rgba(245, 197, 66, 0.75);
       animation: flicker 0.16s infinite alternate ease-in-out;
-      transition: opacity 0.35s ease, transform 0.35s ease;
     }
-
-    .flame.out {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.1);
-      animation: none;
-    }
-
+    .flame.out { opacity: 0; animation: none; }
     @keyframes flicker {
       0% { transform: translateX(-50%) rotate(-3deg) scaleY(1); }
       100% { transform: translateX(-50%) rotate(3deg) scaleY(1.08); }
     }
-
     .smoke {
-      position: absolute;
-      top: -32px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(203, 213, 225, 0.65);
-      opacity: 0;
-      pointer-events: none;
+      position: absolute; top: -32px; left: 50%; transform: translateX(-50%);
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(203, 213, 225, 0.65); opacity: 0; pointer-events: none;
     }
-
-    .smoke.rise {
-      animation: smokeUp 1.5s ease-out forwards;
-    }
-
+    .smoke.rise { animation: smokeUp 1.5s ease-out forwards; }
     @keyframes smokeUp {
       0% { opacity: 0.75; transform: translate(-50%, 0) scale(0.7); }
       100% { opacity: 0; transform: translate(-35%, -52px) scale(2.3); }
     }
-
     .cake-top {
-      position: relative;
-      width: 140px;
-      height: 46px;
+      position: relative; width: 140px; height: 46px;
       background: linear-gradient(180deg, #fce7f3 0%, #f472b6 100%);
-      border-radius: 14px 14px 4px 4px;
-      z-index: 2;
+      border-radius: 14px 14px 4px 4px; z-index: 2;
     }
-
     .cake-top::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 14px;
-      background: #fff1f2;
-      border-radius: 14px 14px 10px 10px;
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 14px;
+      background: #fff1f2; border-radius: 14px 14px 10px 10px;
     }
-
     .cake-bottom {
-      width: 196px;
-      height: 62px;
+      width: 196px; height: 62px;
       background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
-      border-radius: 12px 12px 6px 6px;
-      border-top: 6px solid #f5c542;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      border-radius: 12px 12px 6px 6px; border-top: 6px solid #f5c542;
     }
-
     .cake-plate {
-      width: 230px;
-      height: 12px;
+      width: 230px; height: 12px;
       background: linear-gradient(90deg, #94a3b8, #f8fafc, #94a3b8);
       border-radius: 999px;
     }
-
     .wish-result {
-      display: none;
-      margin-top: 12px;
-      padding: 12px 18px;
+      display: none; margin-top: 12px; padding: 12px 18px;
       background: rgba(245, 197, 66, 0.12);
       border: 1px solid rgba(245, 197, 66, 0.45);
-      border-radius: 14px;
-      color: var(--gold);
-      font-weight: 700;
+      border-radius: 14px; color: var(--gold); font-weight: 700;
     }
+    .wish-result.show { display: inline-block; }
+    .relight-btn { display: none; }
+    .relight-btn.show { display: inline-block; }
 
-    .wish-result.show {
-      display: inline-block;
-    }
-
-    .relight-btn {
-      display: none;
-    }
-
-    .relight-btn.show {
-      display: inline-block;
-    }
-
-    /* دکمه دلیل افتخار */
-    .pride-box {
-      text-align: center;
-    }
-
+    /* دکمه افتخار */
+    .pride-box { text-align: center; }
     #pride-text {
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #f8fafc;
-      font-size: 1rem;
+      min-height: 54px; display: flex; align-items: center; justify-content: center;
+      color: #f8fafc; font-size: 1rem;
       background: rgba(7, 13, 30, 0.55);
       border: 1px solid rgba(245, 197, 66, 0.25);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
     }
 
     /* چک لیست */
-    .checklist {
-      display: grid;
-      gap: 12px;
-    }
-
+    .checklist { display: grid; gap: 12px; }
     .check-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+      display: flex; align-items: center; gap: 14px;
       background: rgba(7, 13, 30, 0.55);
       border: 1px solid rgba(56, 189, 248, 0.18);
       border-right: 4px solid var(--gold);
-      padding: 13px 16px;
-      border-radius: 14px;
-      font-size: 0.96rem;
-      color: #f1f5f9;
+      padding: 13px 16px; border-radius: 14px;
+      font-size: 0.96rem; color: #f1f5f9;
     }
+    .check-icon { font-size: 1.3rem; flex-shrink: 0; }
 
-    .check-icon {
-      font-size: 1.3rem;
-      flex-shrink: 0;
-    }
+    footer { text-align: center; margin-top: 34px; color: #94a3b8; font-size: 0.88rem; }
 
-    footer {
-      text-align: center;
-      margin-top: 34px;
-      color: #94a3b8;
-      font-size: 0.88rem;
-    }
-
-    /* دکمه کنترل موسیقی */
     #music-toggle {
-      position: fixed;
-      bottom: 18px;
-      left: 18px;
-      z-index: 50;
+      position: fixed; bottom: 18px; left: 18px; z-index: 50;
       background: rgba(15, 27, 56, 0.92);
       border: 1px solid rgba(245, 197, 66, 0.5);
-      color: var(--gold);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      color: var(--gold); padding: 10px 16px; border-radius: 999px;
+      font-family: inherit; font-size: 0.85rem; cursor: pointer;
+      display: none; align-items: center; gap: 8px;
     }
-
-    #music-toggle.show {
-      display: inline-flex;
-    }
+    #music-toggle.show { display: inline-flex; }
   </style>
 </head>
 <body>
@@ -546,18 +336,16 @@
   <canvas id="stars"></canvas>
   <canvas id="confetti"></canvas>
 
-  <!-- صفحه ورود -->
   <div id="intro-screen">
     <div class="badge">📡 پیام ویژه از برج مراقبت • مأموریت ۲۹ آذر</div>
     <h1>آماده برای پرواز، خلبان؟</h1>
     <p>یک پیام کوتاه و مخصوص از طرف کسی که از راه دور به همه‌ی تلاش‌ها و رویاهای بزرگت افتخار می‌کنه.</p>
-    <button class="start-btn" type="button" onclick="startMission()">
+    <button class="start-btn" id="start-btn" type="button">
       <span>شروع مأموریت</span>
       <span>🚀</span>
     </button>
   </div>
 
-  <!-- محتوای اصلی -->
   <main id="main-content">
     <section class="hero">
       <div class="date-pill">✨ ۲۹ آذر ۱۴۰۵ • روزی که تو به دنیا اومدی ✨</div>
@@ -565,38 +353,23 @@
       <p class="subtitle">از آسمان بی‌نهایت تا جاده‌های پرسرعت — همه‌ی قله‌ها مال توئه</p>
     </section>
 
-    <!-- شمارنده روز آشنایی -->
     <div class="card">
       <div class="card-title" style="justify-content: center;">⏳ مدت زمانی که در کنار هم بودیم</div>
       <div class="counter-grid">
-        <div class="counter-box">
-          <span class="counter-num" id="cnt-days">0</span>
-          <span class="counter-label">روز</span>
-        </div>
-        <div class="counter-box">
-          <span class="counter-num" id="cnt-hours">0</span>
-          <span class="counter-label">ساعت</span>
-        </div>
-        <div class="counter-box">
-          <span class="counter-num" id="cnt-mins">0</span>
-          <span class="counter-label">دقیقه</span>
-        </div>
-        <div class="counter-box">
-          <span class="counter-num" id="cnt-secs">0</span>
-          <span class="counter-label">ثانیه</span>
-        </div>
+        <div class="counter-box"><span class="counter-num" id="cnt-days">0</span><span class="counter-label">روز</span></div>
+        <div class="counter-box"><span class="counter-num" id="cnt-hours">0</span><span class="counter-label">ساعت</span></div>
+        <div class="counter-box"><span class="counter-num" id="cnt-mins">0</span><span class="counter-label">دقیقه</span></div>
+        <div class="counter-box"><span class="counter-num" id="cnt-secs">0</span><span class="counter-label">ثانیه</span></div>
       </div>
     </div>
 
-    <!-- کارت پستال در بسته -->
-    <div class="card postcard-cover" id="postcard-cover" onclick="openPostcard()">
+    <div class="card postcard-cover" id="postcard-cover">
       <div class="postcard-icon">💌</div>
       <h3>یک کارت پستال مخصوص داری!</h3>
       <p>برای باز کردنش و خوندن پیام تولدت روی دکمه پایین بزن</p>
-      <button class="gold-btn" type="button">باز کردن کارت پستال ✨</button>
+      <button class="gold-btn" type="button" id="open-card-btn">باز کردن کارت پستال ✨</button>
     </div>
 
-    <!-- داخل کارت پستال -->
     <div class="card letter postcard-inside" id="postcard-inside">
       <div class="card-title">💌 پیامی از برج مراقبت</div>
       <p>تولدت مبارک دلیل زندگیم</p>
@@ -604,14 +377,13 @@
       <p>من مطمئنم که تو بالاخره موفق میشی و به تمام خواسته هات میرسی چون مثل بقیه فقط حرف نمیزنی همیشه عمل می‌کنی و خیلی سختی کشیدی و نتیجه سختیت صد درصد موفقیت های بی پایان</p>
       <p>بعد تمام این سختی ها موفقیتت رو باهم جشن میگیریم🥹✨🫂</p>
       <div class="signature">— با تمام عشق، خلبان همراهت</div>
-      <button class="secondary-btn" type="button" onclick="launchConfetti()">دوباره جشن بگیر 🎉</button>
+      <button class="secondary-btn" type="button" id="replay-confetti-btn">دوباره جشن بگیر 🎉</button>
     </div>
 
-    <!-- کیک تولد تعاملی -->
     <div class="card cake-section">
       <div class="card-title" style="justify-content: center;">🎂 کیک تولدت</div>
       <p class="cake-instruction" id="cake-instruction">چشمهاتو ببند، یه آرزو کن و روی شمع‌ها کلیک کن تا فوت بشن!</p>
-      <div class="cake-stage" onclick="blowCandles()">
+      <div class="cake-stage" id="cake-stage">
         <div class="candles">
           <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
           <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
@@ -623,18 +395,16 @@
       </div>
       <div class="wish-result" id="wish-result">آرزوت برآورده بشه پرنسس سخت‌کوشم! ✨🎂</div>
       <div>
-        <button class="secondary-btn relight-btn" id="relight-btn" type="button" onclick="relightCandles()">دوباره شمع‌ها رو روشن کن 🔥</button>
+        <button class="secondary-btn relight-btn" id="relight-btn" type="button">دوباره شمع‌ها رو روشن کن 🔥</button>
       </div>
     </div>
 
-    <!-- دکمه دلیل افتخار -->
     <div class="card pride-box">
       <div class="card-title" style="justify-content: center;">✨ چرا بهت افتخار می‌کنم؟</div>
       <div id="pride-text">روی دکمه پایین بزن تا یکیش رو ببینی!</div>
-      <button class="gold-btn" type="button" onclick="showPrideReason()">یک دلیل جدید نشون بده 💫</button>
+      <button class="gold-btn" type="button" id="pride-btn">یک دلیل جدید نشون بده 💫</button>
     </div>
 
-    <!-- چک لیست افتخارات -->
     <div class="card">
       <div class="card-title">📋 چک‌لیست افتخارات پیش رو</div>
       <div class="checklist">
@@ -645,218 +415,226 @@
       </div>
     </div>
 
-    <footer>
-      ساخته‌شده با عشق برای ۲۹ آذر • به امید پروازهای مشترک ✨
-    </footer>
+    <footer>ساخته‌شده با عشق برای ۲۹ آذر • به امید پروازهای مشترک ✨</footer>
   </main>
 
   <audio id="bg-music" src="musicmp3.mp3" loop preload="auto"></audio>
 
-  <button id="music-toggle" type="button" onclick="toggleMusic()">
+  <button id="music-toggle" type="button">
     <span id="music-icon">🔊</span>
     <span id="music-text">پخش موسیقی</span>
   </button>
 
   <script>
-    /* آسمان پرستاره */
-    const canvas = document.getElementById('stars');
-    const ctx = canvas.getContext('2d');
-    let stars = [];
+    (function () {
+      /* دکمه شروع مأموریت */
+      var startBtn = document.getElementById('start-btn');
+      var introScreen = document.getElementById('intro-screen');
+      var mainContent = document.getElementById('main-content');
+      var musicToggle = document.getElementById('music-toggle');
+      var bgMusic = document.getElementById('bg-music');
+      var isMuted = false;
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      stars = Array.from({ length: 120 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.6 + 0.3,
-        a: Math.random(),
-        s: Math.random() * 0.015 + 0.005
-      }));
-    }
-
-    function drawStars() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const star of stars) {
-        star.a += star.s;
-        if (star.a > 1 || star.a < 0.2) star.s = -star.s;
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${star.a})`;
-        ctx.fill();
+      function startMission() {
+        introScreen.classList.add('hidden');
+        mainContent.classList.add('visible');
+        musicToggle.classList.add('show');
+        try {
+          bgMusic.volume = 0.85;
+          var p = bgMusic.play();
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {}
       }
-      requestAnimationFrame(drawStars);
-    }
 
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    drawStars();
-
-    /* شمارنده روز آشنایی (۲۵ سپتامبر ۲۰۲۵) */
-    const startDate = new Date('2025-09-25T00:00:00');
-    function updateCounter() {
-      const now = new Date();
-      let diff = Math.max(0, Math.floor((now - startDate) / 1000));
-      const days = Math.floor(diff / 86400); diff %= 86400;
-      const hours = Math.floor(diff / 3600); diff %= 3600;
-      const mins = Math.floor(diff / 60);
-      const secs = diff % 60;
-
-      document.getElementById('cnt-days').textContent = days;
-      document.getElementById('cnt-hours').textContent = hours;
-      document.getElementById('cnt-mins').textContent = mins;
-      document.getElementById('cnt-secs').textContent = secs;
-    }
-    updateCounter();
-    setInterval(updateCounter, 1000);
-
-    /* انیمیشن کاغذهای رنگی */
-    const confettiCanvas = document.getElementById('confetti');
-    const cCtx = confettiCanvas.getContext('2d');
-    let particles = [];
-    let confettiAnimating = false;
-
-    function resizeConfetti() {
-      confettiCanvas.width = window.innerWidth;
-      confettiCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeConfetti);
-    resizeConfetti();
-
-    function launchConfetti() {
-      const colors = ['#f5c542', '#38bdf8', '#f472b6', '#4ade80', '#a78bfa', '#fb923c', '#ffffff'];
-      for (let i = 0; i < 120; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 9 + 4;
-        particles.push({
-          x: confettiCanvas.width / 2,
-          y: confettiCanvas.height * 0.45,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 4,
-          size: Math.random() * 8 + 4,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rotation: Math.random() * 360,
-          rotSpeed: (Math.random() - 0.5) * 12,
-          gravity: 0.22,
-          opacity: 1,
-          shape: Math.random() > 0.4 ? 'rect' : 'circle'
-        });
+      if (startBtn) {
+        startBtn.addEventListener('click', startMission);
       }
-      if (!confettiAnimating) {
-        confettiAnimating = true;
-        animateConfetti();
-      }
-    }
 
-    function animateConfetti() {
-      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx; p.y += p.vy; p.vy += p.gravity; p.vx *= 0.99; p.rotation += p.rotSpeed;
-        if (p.y > confettiCanvas.height * 0.7) p.opacity -= 0.015;
-        if (p.opacity <= 0 || p.y > confettiCanvas.height + 30) {
-          particles.splice(i, 1);
-          continue;
-        }
-        cCtx.save();
-        cCtx.globalAlpha = p.opacity;
-        cCtx.translate(p.x, p.y);
-        cCtx.rotate((p.rotation * Math.PI) / 180);
-        cCtx.fillStyle = p.color;
-        if (p.shape === 'rect') {
-          cCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+      musicToggle.addEventListener('click', function () {
+        isMuted = !isMuted;
+        var icon = document.getElementById('music-icon');
+        var text = document.getElementById('music-text');
+        if (isMuted) {
+          bgMusic.pause();
+          icon.textContent = '🔇';
+          text.textContent = 'بی‌صدا';
         } else {
-          cCtx.beginPath();
-          cCtx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
-          cCtx.fill();
+          try { bgMusic.play().catch(function () {}); } catch (e) {}
+          icon.textContent = '🔊';
+          text.textContent = 'پخش موسیقی';
         }
-        cCtx.restore();
-      }
-      if (particles.length > 0) {
-        requestAnimationFrame(animateConfetti);
-      } else {
-        confettiAnimating = false;
-        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      }
-    }
-
-    /* کارت پستال */
-    function openPostcard() {
-      document.getElementById('postcard-cover').style.display = 'none';
-      document.getElementById('postcard-inside').classList.add('open');
-      launchConfetti();
-    }
-
-    /* کیک و شمع‌ها */
-    let candlesBlown = false;
-    function blowCandles() {
-      if (candlesBlown) return;
-      candlesBlown = true;
-      document.querySelectorAll('.flame').forEach(f => f.classList.add('out'));
-      document.querySelectorAll('.smoke').forEach(s => {
-        s.classList.remove('rise');
-        void s.offsetWidth;
-        s.classList.add('rise');
       });
-      document.getElementById('cake-instruction').textContent = 'شمع‌ها فوت شدن! 🎉';
-      document.getElementById('wish-result').classList.add('show');
-      document.getElementById('relight-btn').classList.add('show');
-      launchConfetti();
-    }
 
-    function relightCandles() {
-      candlesBlown = false;
-      document.querySelectorAll('.flame').forEach(f => f.classList.remove('out'));
-      document.querySelectorAll('.smoke').forEach(s => s.classList.remove('rise'));
-      document.getElementById('cake-instruction').textContent = 'چشمهاتو ببند، یه آرزو کن و روی شمع‌ها کلیک کن تا فوت بشن!';
-      document.getElementById('wish-result').classList.remove('show');
-      document.getElementById('relight-btn').classList.remove('show');
-    }
-
-    /* دلایل افتخار */
-    const reasons = [
-      'چون وقتی هدفی رو انتخاب می‌کنی، فقط حرف نمی‌زنی و تا آخرش می‌جنگی.',
-      'چون با وجود تمام سختی‌ها، همیشه با قدرت و امید ادامه می‌دی.',
-      'چون رویاهای بزرگ و قشنگی داری که دقیقاً به اندازه‌ی تلاش‌هات ارزشمندن.',
-      'چون حتی از راه دور، بهترین حس دنیا رو به من هدیه می‌دی.',
-      'چون یکی از باهوش‌ترین، سخت‌کوش‌ترین و مهربان‌ترین آدم‌های روی زمینی.'
-    ];
-    let lastReasonIndex = -1;
-    function showPrideReason() {
-      let idx;
-      do {
-        idx = Math.floor(Math.random() * reasons.length);
-      } while (idx === lastReasonIndex && reasons.length > 1);
-      lastReasonIndex = idx;
-      document.getElementById('pride-text').textContent = reasons[idx];
-    }
-
-    /* موسیقی و شروع */
-    const bgMusic = document.getElementById('bg-music');
-    let isMuted = false;
-
-    function startMission() {
-      document.getElementById('intro-screen').classList.add('hidden');
-      document.getElementById('main-content').classList.add('visible');
-      document.getElementById('music-toggle').classList.add('show');
-      bgMusic.volume = 0.85;
-      bgMusic.play().catch(err => console.log('Autoplay blocked:', err));
-    }
-
-    function toggleMusic() {
-      isMuted = !isMuted;
-      const icon = document.getElementById('music-icon');
-      const text = document.getElementById('music-text');
-      if (isMuted) {
-        bgMusic.pause();
-        icon.textContent = '🔇';
-        text.textContent = 'بی‌صدا';
-      } else {
-        bgMusic.play().catch(err => console.log('Play blocked:', err));
-        icon.textContent = '🔊';
-        text.textContent = 'پخش موسیقی';
+      /* شمارنده روز آشنایی */
+      var startDate = new Date('2025-09-25T00:00:00');
+      function updateCounter() {
+        var now = new Date();
+        var diff = Math.max(0, Math.floor((now - startDate) / 1000));
+        var days = Math.floor(diff / 86400); diff %= 86400;
+        var hours = Math.floor(diff / 3600); diff %= 3600;
+        var mins = Math.floor(diff / 60);
+        var secs = diff % 60;
+        document.getElementById('cnt-days').textContent = days;
+        document.getElementById('cnt-hours').textContent = hours;
+        document.getElementById('cnt-mins').textContent = mins;
+        document.getElementById('cnt-secs').textContent = secs;
       }
-    }
+      updateCounter();
+      setInterval(updateCounter, 1000);
+
+      /* انیمیشن ستاره‌ها */
+      try {
+        var sCanvas = document.getElementById('stars');
+        var sCtx = sCanvas.getContext('2d');
+        var stars = [];
+        function resizeStars() {
+          sCanvas.width = window.innerWidth;
+          sCanvas.height = window.innerHeight;
+          stars = [];
+          for (var i = 0; i < 100; i++) {
+            stars.push({
+              x: Math.random() * sCanvas.width,
+              y: Math.random() * sCanvas.height,
+              r: Math.random() * 1.5 + 0.3,
+              a: Math.random(),
+              s: Math.random() * 0.015 + 0.005
+            });
+          }
+        }
+        function drawStars() {
+          sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
+          for (var i = 0; i < stars.length; i++) {
+            var st = stars[i];
+            st.a += st.s;
+            if (st.a > 1 || st.a < 0.2) st.s = -st.s;
+            sCtx.beginPath();
+            sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            sCtx.fillStyle = 'rgba(255,255,255,' + st.a + ')';
+            sCtx.fill();
+          }
+          requestAnimationFrame(drawStars);
+        }
+        window.addEventListener('resize', resizeStars);
+        resizeStars();
+        drawStars();
+      } catch (e) {}
+
+      /* انیمیشن کاغذهای رنگی */
+      var cCanvas = document.getElementById('confetti');
+      var cCtx = cCanvas.getContext('2d');
+      var particles = [];
+      var animating = false;
+
+      function resizeConfetti() {
+        cCanvas.width = window.innerWidth;
+        cCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      function launchConfetti() {
+        var colors = ['#f5c542', '#38bdf8', '#f472b6', '#4ade80', '#a78bfa', '#fb923c', '#ffffff'];
+        for (var i = 0; i < 110; i++) {
+          var angle = Math.random() * Math.PI * 2;
+          var speed = Math.random() * 9 + 4;
+          particles.push({
+            x: cCanvas.width / 2,
+            y: cCanvas.height * 0.45,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 4,
+            size: Math.random() * 8 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 12,
+            gravity: 0.22,
+            opacity: 1
+          });
+        }
+        if (!animating) {
+          animating = true;
+          animateConfetti();
+        }
+      }
+
+      function animateConfetti() {
+        cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var p = particles[i];
+          p.x += p.vx; p.y += p.vy; p.vy += p.gravity; p.vx *= 0.99; p.rotation += p.rotSpeed;
+          if (p.y > cCanvas.height * 0.7) p.opacity -= 0.015;
+          if (p.opacity <= 0 || p.y > cCanvas.height + 30) {
+            particles.splice(i, 1);
+            continue;
+          }
+          cCtx.save();
+          cCtx.globalAlpha = p.opacity;
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate((p.rotation * Math.PI) / 180);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+          cCtx.restore();
+        }
+        if (particles.length > 0) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          animating = false;
+          cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        }
+      }
+
+      /* کارت پستال */
+      var postcardCover = document.getElementById('postcard-cover');
+      var postcardInside = document.getElementById('postcard-inside');
+      function openPostcard() {
+        postcardCover.style.display = 'none';
+        postcardInside.classList.add('open');
+        launchConfetti();
+      }
+      postcardCover.addEventListener('click', openPostcard);
+      document.getElementById('replay-confetti-btn').addEventListener('click', launchConfetti);
+
+      /* کیک و شمع‌ها */
+      var candlesBlown = false;
+      document.getElementById('cake-stage').addEventListener('click', function () {
+        if (candlesBlown) return;
+        candlesBlown = true;
+        document.querySelectorAll('.flame').forEach(function (f) { f.classList.add('out'); });
+        document.querySelectorAll('.smoke').forEach(function (s) {
+          s.classList.remove('rise');
+          void s.offsetWidth;
+          s.classList.add('rise');
+        });
+        document.getElementById('cake-instruction').textContent = 'شمع‌ها فوت شدن! 🎉';
+        document.getElementById('wish-result').classList.add('show');
+        document.getElementById('relight-btn').classList.add('show');
+        launchConfetti();
+      });
+
+      document.getElementById('relight-btn').addEventListener('click', function () {
+        candlesBlown = false;
+        document.querySelectorAll('.flame').forEach(function (f) { f.classList.remove('out'); });
+        document.querySelectorAll('.smoke').forEach(function (s) { s.classList.remove('rise'); });
+        document.getElementById('cake-instruction').textContent = 'چشمهاتو ببند، یه آرزو کن و روی شمع‌ها کلیک کن تا فوت بشن!';
+        document.getElementById('wish-result').classList.remove('show');
+        document.getElementById('relight-btn').classList.remove('show');
+      });
+
+      /* دلایل افتخار */
+      var reasons = [
+        'چون وقتی هدفی رو انتخاب می‌کنی، فقط حرف نمی‌زنی و تا آخرش می‌جنگی.',
+        'چون با وجود تمام سختی‌ها، همیشه با قدرت و امید ادامه می‌دی.',
+        'چون رویاهای بزرگ و قشنگی داری که دقیقاً به اندازه‌ی تلاش‌هات ارزشمندن.',
+        'چون حتی از راه دور، بهترین حس دنیا رو به من هدیه می‌دی.',
+        'چون یکی از باهوش‌ترین، سخت‌کوش‌ترین و مهربان‌ترین آدم‌های روی زمینی.'
+      ];
+      var lastIdx = -1;
+      document.getElementById('pride-btn').addEventListener('click', function () {
+        var idx;
+        do { idx = Math.floor(Math.random() * reasons.length); } while (idx === lastIdx);
+        lastIdx = idx;
+        document.getElementById('pride-text').textContent = reasons[idx];
+      });
+    })();
   </script>
 </body>
 </html>

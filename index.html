@@ -297,6 +297,184 @@
       background: rgba(56, 189, 248, 0.26);
     }
 
+    /* بخش کیک تولد و شمع‌ها */
+    .cake-section {
+      text-align: center;
+    }
+
+    .cake-instruction {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+
+    .cake-stage {
+      position: relative;
+      height: 195px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      margin: 10px auto 14px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .candles {
+      display: flex;
+      gap: 20px;
+      margin-bottom: -2px;
+      z-index: 3;
+    }
+
+    .candle {
+      position: relative;
+      width: 12px;
+      height: 44px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #fff7ed,
+        #fff7ed 5px,
+        #38bdf8 5px,
+        #38bdf8 10px
+      );
+      border-radius: 4px 4px 0 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .candle::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 8px;
+      background: #1e293b;
+    }
+
+    .flame {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 22px;
+      background: radial-gradient(ellipse at bottom, #fff 0%, #f5c542 45%, #fb923c 80%, transparent 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 18px 4px rgba(245, 197, 66, 0.75);
+      animation: flicker 0.16s infinite alternate ease-in-out;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) rotate(-3deg) scaleY(1); }
+      100% { transform: translateX(-50%) rotate(3deg) scaleY(1.08); }
+    }
+
+    .smoke {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(203, 213, 225, 0.65);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.rise {
+      animation: smokeUp 1.6s ease-out forwards;
+    }
+
+    @keyframes smokeUp {
+      0% { opacity: 0.75; transform: translate(-50%, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(-35%, -55px) scale(2.4); }
+    }
+
+    .cake-top {
+      position: relative;
+      width: 140px;
+      height: 46px;
+      background: linear-gradient(180deg, #fce7f3 0%, #f472b6 100%);
+      border-radius: 14px 14px 4px 4px;
+      z-index: 2;
+      box-shadow: inset 0 -6px 10px rgba(0,0,0,0.12);
+    }
+
+    .cake-top::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background: #fff1f2;
+      border-radius: 14px 14px 10px 10px;
+    }
+
+    .cake-bottom {
+      position: relative;
+      width: 196px;
+      height: 62px;
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      border-radius: 12px 12px 6px 6px;
+      z-index: 1;
+      border-top: 6px solid #f5c542;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .cake-plate {
+      width: 232px;
+      height: 12px;
+      background: linear-gradient(90deg, #94a3b8, #f8fafc, #94a3b8);
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+    }
+
+    .wish-result {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 18px;
+      background: rgba(245, 197, 66, 0.12);
+      border: 1px solid rgba(245, 197, 66, 0.45);
+      border-radius: 14px;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+      animation: unfoldCard 0.6s ease forwards;
+    }
+
+    .wish-result.show {
+      display: inline-block;
+    }
+
+    .relight-btn {
+      display: none;
+      margin-top: 12px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--cyan);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .relight-btn.show {
+      display: inline-block;
+    }
+
     .checklist {
       display: grid;
       gap: 12px;
@@ -401,6 +579,37 @@
       <button class="replay-confetti-btn" type="button" onclick="launchConfetti()">دوباره جشن بگیر 🎉</button>
     </div>
 
+    <!-- کیک تولد تعاملی -->
+    <div class="card cake-section">
+      <div class="card-title" style="justify-content: center;">🎂 کیک تولدت</div>
+      <p class="cake-instruction" id="cake-instruction">چشمهاتو ببند، یه آرزو کن و روی شمع‌ها کلیک کن تا فوت بشن!</p>
+
+      <div class="cake-stage" onclick="blowCandles()">
+        <div class="candles">
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="smoke"></div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="smoke"></div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="smoke"></div>
+          </div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <div class="wish-result" id="wish-result">آرزوت برآورده بشه پرنسس سخت‌کوشم! ✨🎂</div>
+      <div>
+        <button class="relight-btn" id="relight-btn" type="button" onclick="relightCandles()">دوباره شمع‌ها رو روشن کن 🔥</button>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-title">📋 چک‌لیست افتخارات پیش رو</div>
       <div class="checklist">
@@ -471,7 +680,7 @@
     resizeCanvas();
     drawStars();
 
-    /* انیمیشن کاغذهای رنگی (Confetti) هنگام باز کردن کارت پستال */
+    /* انیمیشن کاغذهای رنگی (Confetti) */
     const confettiCanvas = document.getElementById('confetti');
     const cCtx = confettiCanvas.getContext('2d');
     let particles = [];
@@ -544,56 +753,4 @@
         } else {
           cCtx.beginPath();
           cCtx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
-          cCtx.fill();
-        }
-        cCtx.restore();
-      }
-
-      if (particles.length > 0) {
-        requestAnimationFrame(animateConfetti);
-      } else {
-        confettiAnimating = false;
-        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      }
-    }
-
-    function openPostcard() {
-      document.getElementById('postcard-cover').style.display = 'none';
-      const inside = document.getElementById('postcard-inside');
-      inside.classList.add('open');
-      launchConfetti();
-    }
-
-    /* کنترل موسیقی و شروع مأموریت */
-    const bgMusic = document.getElementById('bg-music');
-    let isMuted = false;
-
-    function startMission() {
-      document.getElementById('intro-screen').classList.add('hidden');
-      document.getElementById('main-content').classList.add('visible');
-      document.getElementById('music-toggle').classList.add('show');
-
-      bgMusic.volume = 0.85;
-      bgMusic.play().catch(err => {
-        console.log('Autoplay blocked:', err);
-      });
-    }
-
-    function toggleMusic() {
-      isMuted = !isMuted;
-      const icon = document.getElementById('music-icon');
-      const text = document.getElementById('music-text');
-
-      if (isMuted) {
-        bgMusic.pause();
-        icon.textContent = '🔇';
-        text.textContent = 'بی‌صدا';
-      } else {
-        bgMusic.play();
-        icon.textContent = '🔊';
-        text.textContent = 'پخش موسیقی';
-      }
-    }
-  </script>
-</body>
-</html>
+          cCtx.
